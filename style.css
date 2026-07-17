@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e3f2fd, #f8fbff);
+    color: #102033;
+    padding: 24px;
+  }
+  
+  /* Container utama */
+  .app-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(16, 32, 51, 0.12);
+  }
+  
+  /* Header */
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    background: linear-gradient(135deg, #071b36, #0d2d52);
+    color: white;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 26px;
+  }
+  
+  .profile h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  
+  .profile p,
+  .time-info p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  
+  .time-info {
+    text-align: right;
+    font-weight: 600;
+  }
+  
+  /* Form tambah task */
+  .task-form-section {
+    margin-bottom: 28px;
+    padding: 24px;
+    background-color: #f5f8fc;
+    border-radius: 16px;
+  }
+  
+  .task-form-section h2 {
+    margin-bottom: 18px;
+    color: #071b36;
+    font-size: 25px;
+  }
+  
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #102033;
+  }
+  
+    textarea,
+    select,
+    input[type="date"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d2dbe6;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+    background-color: #ffffff;
+    transition: 0.2s ease;
+}
+
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+    
+        padding-right: 45px;
+    
+        background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23102033' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 18px center;
+        background-size: 14px;
+    }
+  
+  textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  
+  textarea:focus,
+  select:focus,
+  input[type="date"]:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+  }
+  
+  /* Button umum */
+  button {
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: 0.2s ease;
+  }
+  
+  #submitButton {
+    background-color: #1976d2;
+    color: white;
+    padding: 12px 28px;
+    font-size: 15px;
+  }
+  
+  #submitButton:hover {
+    background-color: #0d47a1;
+    transform: translateY(-1px);
+  }
+  
+  /* Section list task */
+  .task-list-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  
+  .task-column,
+  .late-section {
+    background-color: #f5f8fc;
+    padding: 22px;
+    border-radius: 16px;
+  }
+  
+  .task-column h2,
+  .late-section h2 {
+    margin-bottom: 16px;
+    color: #071b36;
+    font-size: 24px;
+  }
+  
+  .task-list {
+    min-height: 120px;
+  }
+  
+  /* Text kosong */
+  .task-list > p {
+    color: #7a8797;
+    font-size: 14px;
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px dashed #d2dbe6;
+  }
+  
+  /* Card task */
+  .task-item {
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border-left: 6px solid #1976d2;
+    box-shadow: 0 5px 14px rgba(16, 32, 51, 0.09);
+  }
+  
+  .task-item.done {
+    opacity: 0.75;
+  }
+  
+  .task-item.done .task-text {
+    text-decoration: line-through;
+    color: #6f7b8a;
+  }
+  
+  .task-item.done .task-info {
+    text-decoration: line-through;
+  }
+  
+  .task-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .task-header input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin-top: 4px;
+    accent-color: #1976d2;
+    cursor: pointer;
+  }
+  
+  .task-text {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #102033;
+  }
+  
+  .task-info {
+    font-size: 13px;
+    color: #627084;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  
+  .priority {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  /* Warna prioritas */
+  .priority.low {
+    background-color: #dcedc8;
+    color: #33691e;
+  }
+  
+  .priority.medium {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+  
+  .priority.high {
+    background-color: #ffcdd2;
+    color: #b71c1c;
+  }
+  
+  /* Tombol delete per task */
+  .delete-btn {
+    background-color: #ef5350;
+    color: white;
+    padding: 7px 13px;
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  
+  .delete-btn:hover {
+    background-color: #c62828;
+    transform: translateY(-1px);
+  }
+  
+  /* Status overdue */
+  .task-item.overdue {
+    border-left-color: #e53935;
+  }
+  
+  .status-late {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #c62828;
+    font-weight: 700;
+  }
+  
+  /* Overdue section */
+  .late-section {
+    margin-bottom: 26px;
+  }
+  
+  /* Delete All */
+  .action-section {
+    text-align: center;
+  }
+  
+  #deleteAllButton {
+    background-color: #d32f2f;
+    color: white;
+    padding: 12px 30px;
+    font-size: 15px;
+  }
+  
+  #deleteAllButton:hover {
+    background-color: #9a0007;
+    transform: translateY(-1px);
+  }
+  
+  /* Responsive tablet dan mobile */
+  @media (max-width: 768px) {
+    body {
+      padding: 14px;
+    }
+  
+    .app-container {
+      padding: 18px;
+    }
+  
+    .app-header {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+    }
+  
+    .time-info {
+      text-align: left;
+    }
+  
+    .task-form-section,
+    .task-column,
+    .late-section {
+      padding: 18px;
+    }
+  
+    .task-list-section {
+      grid-template-columns: 1fr;
+    }
+  
+    .profile h1 {
+      font-size: 26px;
+    }
+  
+    .task-form-section h2,
+    .task-column h2,
+    .late-section h2 {
+      font-size: 22px;
+    }
+  
+    #submitButton,
+    #deleteAllButton {
+      width: 100%;
+    }
+  }

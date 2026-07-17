@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List App</title>
+
+  <!-- File CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- HEADER / PROFILE -->
+    <header class="app-header">
+      <div class="profile">
+        <h1>To Do List</h1>
+        <p><strong>Nama:</strong> Arvano Salma Fatimatus Zahra</p>
+        <p><strong>Jabatan:</strong> FWD</p>
+      </div>
+
+      <div class="time-info">
+        <p id="currentDay">Hari</p>
+        <p id="currentDate">Tanggal</p>
+      </div>
+    </header>
+
+    <!-- FORM INPUT TASK -->
+    <section class="task-form-section">
+      <h2>Tambah Agenda</h2>
+
+      <form id="taskForm">
+
+        <div class="form-group">
+          <label for="taskInput">Tulis Tugas</label>
+          <textarea 
+            id="taskInput" 
+            placeholder="Contoh: Mengerjakan laporan harian"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="priorityInput">Level Prioritas</label>
+          <select id="priorityInput" required>
+            <option value="">Pilih Prioritas</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <!-- Opsional untuk fitur overdue / late -->
+        <div class="form-group">
+          <label for="deadlineInput">Deadline</label>
+          <input type="date" id="deadlineInput">
+        </div>
+
+        <button type="submit" id="submitButton">Submit</button>
+
+      </form>
+    </section>
+
+    <!-- DAFTAR TASK -->
+    <main class="task-list-section">
+
+      <!-- KOLOM TO DO -->
+      <section class="task-column">
+        <h2>To Do</h2>
+
+        <div id="todoList" class="task-list">
+          <!-- Task yang belum selesai akan muncul di sini -->
+        </div>
+      </section>
+
+      <!-- KOLOM DONE -->
+      <section class="task-column">
+        <h2>Done</h2>
+
+        <div id="doneList" class="task-list">
+          <!-- Task yang sudah selesai akan muncul di sini -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FITUR OVERDUE / LATE -->
+    <section class="late-section">
+      <h2>Overdue / Late</h2>
+
+      <div id="lateList" class="task-list">
+        <!-- Task yang melewati deadline akan muncul di sini -->
+      </div>
+    </section>
+
+    <!-- BUTTON DELETE ALL -->
+    <section class="action-section">
+      <button type="button" id="deleteAllButton">Delete All</button>
+    </section>
+
+  </div>
+
+  <!-- File JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
